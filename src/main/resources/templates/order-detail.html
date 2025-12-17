@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подробнее заказ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .order-info {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-info h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .items-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .items-table h3 {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            margin: 0;
+            font-size: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f9f9f9;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #eee;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .item-price {
+            text-align: right;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .item-quantity {
+            text-align: center;
+        }
+
+        .item-total {
+            text-align: right;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .total-row {
+            background: #f9f9f9;
+        }
+
+        .total-row td {
+            padding: 15px;
+            font-weight: 700;
+            font-size: 16px;
+            border-top: 2px solid #667eea;
+        }
+
+        .total-label {
+            text-align: right;
+            color: #333;
+        }
+
+        .total-value {
+            text-align: right;
+            color: #667eea;
+        }
+
+        .no-items {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .no-items h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .info-row {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Заголовок -->
+    <header>
+        <h1>📋 Подробнее заказ</h1>
+        <p>Информация о вашем заказе</p>
+    </header>
+
+    <!-- Кнопка возврата -->
+    <a href="/orders" class="back-button">← Вернуться к заказам</a>
+
+    <!-- Информация о заказе -->
+    <div class="order-info">
+        <h2>Заказ #<span th:text="${order.id}"></span></h2>
+
+        <div class="info-row">
+            <span class="info-label">Статус:</span>
+            <span class="info-value">
+                    <span class="status" th:classappend="'status-' + ${order.status?.toLowerCase()}">
+                        <span th:if="${order.status == 'PENDING'}">⏳ В ожидании</span>
+                        <span th:if="${order.status == 'COMPLETED'}">✅ Завершен</span>
+                        <span th:if="${order.status == 'CANCELLED'}">❌ Отменен</span>
+                        <span th:if="${order.status != 'PENDING' and order.status != 'COMPLETED' and order.status != 'CANCELLED'}" th:text="${order.status}"></span>
+                    </span>
+                </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">ID сессии:</span>
+            <span class="info-value" th:text="${order.sessionId}"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Сумма заказа:</span>
+            <span class="info-value" th:text="${order.totalPrice} + ' ₽'"></span>
+        </div>
+    </div>
+
+    <div class="items-table">
+        <h3>📦 Товары в заказе</h3>
+
+        <!-- ✅ Если есть товары -->
+        <div th:if="${order.items != null and order.items.size() > 0}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Название товара</th>
+                    <th>Цена за шт.</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="orderItem : ${order.items}">
+                    <td class="item-name" th:text="${orderItem.title}"></td>
+                    <td class="item-price" th:text="${orderItem.price} + ' ₽'"></td>
+                    <td class="item-quantity" th:text="${orderItem.quantity} + ' шт.'"></td>
+                    <td class="item-total" th:text="${orderItem.price * orderItem.quantity} + ' ₽'"></td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr class="total-row">
+                    <td colspan="3" class="total-label">Итого:</td>
+                    <td class="total-value" th:text="${order.totalPrice} + ' ₽'"></td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- ✅ Если нет товаров -->
+        <div th:if="${order.items == null or order.items.size() == 0}" class="no-items">
+            <h3>😔 Нет товаров в заказе</h3>
+            <p>В этом заказе не содержится товаров</p>
+        </div>
+    </div>
+
+    <!-- Возврат в список заказов -->
+    <a href="/orders" class="back-button">← Вернуться к заказам</a>
+</div>
+</body>
+</html>

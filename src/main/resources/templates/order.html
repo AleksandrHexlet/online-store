@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ создан</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 50px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .success-container h1 {
+            color: #155724;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .success-container p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn + .btn {
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 30px;
+            }
+
+            .success-container h1 {
+                font-size: 22px;
+            }
+
+            .success-container p {
+                font-size: 14px;
+            }
+
+            .btn {
+                display: block;
+                margin-top: 15px;
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="success-container">
+    <div class="success-icon">🎉 ✅</div>
+    <h1>Ваш заказ успешно создан</h1>
+    <p>Спасибо за вашу покупку! Мы отправили подтверждение на вашу электронную почту.</p>
+    <p>Вы можете отслеживать статус заказа в разделе "Мои заказы".</p>
+    <a href="/orders" class="btn">📋 Перейти к моим заказам</a>
+    <a href="/items" class="btn">🛒 Продолжить покупки</a>
+</div>
+</body>
+</html>
+
